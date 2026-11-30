@@ -1,3 +1,4 @@
+%%writefile main.yml
 name: Automated Model Training
 
 on:
@@ -46,4 +47,3 @@ jobs:
         with:
           name: trained-ml-model
           path: best_model.joblib
-    
