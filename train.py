@@ -71,7 +71,7 @@ param_grids = {
   "model__max_depth":[None,5,10],
   "model__min_samples_split":[2,5]
 },
-"SVC":{
+"SVM":{
   "model__C":[0.1,1,10],
   "model__kernel":["linear","rbf"],
   "model__gamma":["scale","auto"]
