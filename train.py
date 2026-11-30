@@ -137,7 +137,7 @@ print("Accuracy:",accuracy_score(y_test,y_pred))
 print("F1 Score:",f1_score(y_test,y_pred))
 print("\nClassification_report:")
 print(
-  classification_report(
+classification_report(
       y_test,
       y_pred,
       target_names=data.target_names
