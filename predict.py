@@ -1,5 +1,5 @@
 # predict.py
-import joblib 
+import joblib
 import pandas as pd
 from sklearn.datasets import load_breast_cancer
 #Step 1: Load the saved model
@@ -10,7 +10,7 @@ def load_model(model_path = "best_model.joblib"):
 def make_prediction(model,input_data):
   predictions = model.predict(input_data)
   probabilities = model.predict_proba(input_data)
-  result = "Malignant" if prediction[0] == 0 else "Benign"
+  result = "Malignant" if predictions[0] == 0 else "Benign"
   return{
       "prediction":result,
       "probabilities":{
@@ -19,7 +19,7 @@ def make_prediction(model,input_data):
       }
   }
 #Step 3: Run a sample prediction when executed directly
-if __name__ == "__main__"
+if __name__ == "__main__":
   model = load_model()
 data = load_breast_cancer()
 feature_names = data.feature_names
