@@ -1,5 +1,22 @@
 # predict.py
 import joblib
+from sklearn.datasets import load_breast_cancer
+from sklearn.ensemble import RandomForestClassifier
+
+# Load the training data
+data = load_breast_cancer()
+X, y = data.data, data.target
+
+# Train a simple model
+print("Training a RandomForestClassifier model...")
+model = RandomForestClassifier(random_state=42)
+model.fit(X, y)
+
+# Save the model as 'best_model.joblib'
+joblib.dump(model, 'best_model.joblib')
+print("Model saved successfully as 'best_model.joblib'!")
+print("You can now run your prediction cell again.")
+import joblib
 import pandas as pd
 from sklearn.datasets import load_breast_cancer
 #Step 1: Load the saved model
