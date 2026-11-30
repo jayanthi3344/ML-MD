@@ -66,7 +66,7 @@ param_grids = {
   "model__max_depth":[None,3,5,10],
   "model__min_samples_split":[2,5,10]
 },
-  "Random Forest":{
+"Random Forest":{
   "model__n_estimators":[100,200],
   "model__max_depth":[None,5,10],
   "model__min_samples_split":[2,5]
