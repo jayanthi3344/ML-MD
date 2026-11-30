@@ -11,7 +11,7 @@ from sklearn.tree import DecisionTreeClassifier
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.svm import SVC
 from sklearn.metrics import(
-f1_score, 
+f1_score,
 accuracy_score,
 classification_report,
 confusion_matrix
@@ -19,8 +19,8 @@ confusion_matrix
 #step 2:Load the dataset
 data = load_breast_cancer()
 X = pd.DataFrame(
-  data.data,
-  columns=data.feature_names
+    data.data,
+    columns=data.feature_names
 )
 y = pd.Series(data.target,name="target")
 print("Dataset shape:",X.shape)
@@ -41,7 +41,7 @@ print("Testing samples:",X_test.shape[0])
 #step 4:Define classification algorithms
 models = {
   "Logistic Regression":LogisticRegression(
-    max_tier=5000
+    max_iter=5000
   ),
   "KNN":KNeighborsClassifier(),
   "Decision Tree":DecisionTreeClassifier(
@@ -58,22 +58,22 @@ param_grids = {
     "model__C":[0.1,1,10],
     "model__solver":["liblinear"]
   },
-  "KNN"{
+  "KNN":{
   "model__n_neighbors":[3,5,7,9],
-  "model__weight":["uniform","distance"]
+  "model__weights":["uniform","distance"]
 },
 "Decision Tree":{
   "model__max_depth":[None,3,5,10],
   "model__min_samples_split":[2,5,10]
-}
+},
 "Random Forest":{
   "model__n_estimators":[100,200],
   "model__max_depth":[None,5,10],
   "model__min_samples_split":[2,5]
 },
-"SVM":{
+"SVC":{
   "model__C":[0.1,1,10],
-  "model__kernel":["linear","rbi"],
+  "model__kernel":["linear","rbf"],
   "model__gamma":["scale","auto"]
 }
 }
@@ -111,15 +111,16 @@ results_df = pd.DataFrame(results)
 results_df = results_df.sort_values(
   by="Best F1 Score",
   ascending=False
-  print("\n" + "=" *60)
-  print("MODEL COMPARISON")
-  print("=" *60)
-  print(
-    results_df[
-    ["Model","Best F1 Score"]
-    ].to_string(index=False)
-  )
-  #step 8:Select the best model
+)
+print("\n" + "=" *60)
+print("MODEL COMPARISON")
+print("=" *60)
+print(
+  results_df[
+  ["Model","Best F1 Score"]
+  ].to_string(index=False)
+)
+#step 8:Select the best model
 best_model_name = results_df.iloc[0]["Model"]
 best_model = best_models[best_model_name]
 best_cv_f1 = results_df.iloc[0]["Best F1 Score"]
@@ -134,7 +135,9 @@ print("FINAL MODEL EVALUATION")
 print("="*60)
 print("Accuracy:",accuracy_score(y_test,y_pred))
 print("F1 Score:",f1_score(y_test,y_pred))
-print("\nClassification_report(
+print("\nClassification_report:")
+print(
+  classification_report(
       y_test,
       y_pred,
       target_names=data.target_names
@@ -146,6 +149,3 @@ print(confusion_matrix(y_test,y_pred))
 joblib.dump(best_model,"best_model.joblib")
 print("\nBest model saved successfully!")
 print("Model:",best_model_name)
-
-  
-  
