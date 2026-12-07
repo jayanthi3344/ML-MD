@@ -1,5 +1,4 @@
 name: Automated Model Training
-
 on:
   push:
     branches: ["main"]
