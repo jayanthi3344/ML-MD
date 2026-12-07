@@ -7,7 +7,7 @@ from sklearn.datasets import load_breast_cancer
 # Try importing make_prediction from predict.py; if not found, define a fallback implementation for the tests
 try:
   from predict import make_prediction
-  except ModuleNotFoundError:
+except ModuleNotFoundError:
   def make_prediction(model, data):
     # Fallback/Mock implementation of make_prediction
     preds = model.predict(data)
@@ -21,7 +21,7 @@ try:
     except (AttributeError, IndexError):
       prob_malignant = 0.5
       prob_benign = 0.5
-      
+
     return {
         "prediction": prediction_label,
         "probabilities": {
