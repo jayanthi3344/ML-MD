@@ -64,6 +64,7 @@ def test_prediction_values(model,sample_data):
 def test_prediction_probablities(model,sample_data):
     probabilities = model.predict_proba(sample_data)
     assert probabilities.shape == (5,2)
+    assert np.all(probabilities >= 0)
     assert np.all(probabilities <= 1)
     assert np.allclose(probabilities.sum(axis=1),1)
 #TEST 6:Check pipeline structure
