@@ -6,7 +6,7 @@ import pytest
 from sklearn.datasets import load_breast_cancer
 # Try importing make_prediction from predict.py; if not found, define a fallback implementation for the tests
 try:
-  from predict import make_prediction,
+  from predict import make_prediction
 except ModuleNotFoundError:
   def make_prediction(model, data):
     # Fallback/Mock implementation of make_prediction
