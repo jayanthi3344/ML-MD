@@ -7,7 +7,7 @@ from sklearn.datasets import load_breast_cancer
 # Try importing make_prediction from predict.py; if not found, define a fallback implementation for the tests
 try:
   from predict import make_prediction
-except ModuleNotFoundError:
+  except ModuleNotFoundError:
   def make_prediction(model, data):
     # Fallback/Mock implementation of make_prediction
     preds = model.predict(data)
@@ -47,40 +47,40 @@ def sample_data():
   return X.iloc[:5]
 #TEST 1:Check whether model generates predictions
 def test_model_load(model):
-  assert model is not None
+    assert model is not None
 #TEST 2:Check whether model generates predictions
 def test_model_prediction(model,sample_data):
-  predictions = model.predict(sample_data)
-  assert predictions is not None
+    predictions = model.predict(sample_data)
+    assert predictions is not None
 #TEST 3:Check prediction dimensions
 def test_prediction_shape(model,sample_data):
-  predictions = model.predict(sample_data)
-  assert len(predictions) == len(sample_data)
+    predictions = model.predict(sample_data)
+    assert len(predictions) == len(sample_data)
 #TEST 4:Check valid prediction labels
 def test_prediction_values(model,sample_data):
-  predictions = model.predict(sample_data)
-  assert set(predictions).issubset({0,1})
+    predictions = model.predict(sample_data)
+    assert set(predictions).issubset({0,1})
 #TEST 5:Check prediction probabilities
 def test_prediction_probablities(model,sample_data):
-  probabilities = model.predict_proba(sample_data)
-  assert probabilities.shape == (5,2)
-  assert np.all(probabilities <= 1)
-  assert np.allclose(probabilities.sum(axis=1),1)
+    probabilities = model.predict_proba(sample_data)
+    assert probabilities.shape == (5,2)
+    assert np.all(probabilities <= 1)
+    assert np.allclose(probabilities.sum(axis=1),1)
 #TEST 6:Check pipeline structure
 def test_model_pipeline(model):
-  assert hasattr(model,"named_steps")
-  assert "scaler" in model.named_steps
-  assert "model" in model.named_steps
+    assert hasattr(model,"named_steps")
+    assert "scaler" in model.named_steps
+    assert "model" in model.named_steps
 #TEST 7:Check reusable prediction function
 def test_make_prediction(model,sample_data):
-  output = make_prediction(model,sample_data)
-  assert "prediction" in output
-  assert output["prediction"] in {"Malignant","Benign"}
+    output = make_prediction(model,sample_data)
+    assert "prediction" in output
+    assert output["prediction"] in {"Malignant","Benign"}
 #TEST 8:Check probabilities returned by prediction function
 def test_make_prediction_probabilities(model,sample_data):
-  output = make_prediction(model,sample_data)
-  probabilities = output["probabilities"]
-  assert "malignant" in probabilities
-  assert "benign" in probabilities
-  assert 0 <= probabilities["malignant"] <= 1
-  assert 0 <= probabilities["benign"] <= 1
+    output = make_prediction(model,sample_data)
+    probabilities = output["probabilities"]
+    assert "malignant" in probabilities
+    assert "benign" in probabilities
+    assert 0 <= probabilities["malignant"] <= 1
+    assert 0 <= probabilities["benign"] <= 1
