@@ -1,1 +1,6 @@
+name: Run PCA Experiment
 
+ on:
+   push:
+   workflow_dispatch:
+   
